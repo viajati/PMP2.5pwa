@@ -1,10 +1,31 @@
-# PM2.5 Taiwan PWA
+# PM2.5 Map Tracker — Taiwan
 
 PM2.5 Taiwan is a mobile-first Progressive Web App for understanding personal PM2.5 exposure in Taiwan. It combines live air quality, weather context, route planning, GPS-based movement history, account sync, bilingual UI, and a health profile so users can see not only the air quality around them, but also how much exposure they accumulate while moving.
 
 The app is built as a Next.js web app and designed to feel like a native phone interface inside the browser.
 
-## PWA Location
+
+## Project overview
+
+Originally developed as an academic team project on personalized environmental PM2.5 exposure and health-risk mapping. The current PWA rebuild extends the earlier Expo prototype with web-based tracking, account synchronization and an installable interface.
+
+**[Open the live application](https://pmp-2-5pwa.vercel.app/)** · [Application screenshots](pmp25-pwa/docs/screenshots) · [PWA documentation](pmp25-pwa/README.md)
+
+### Data workflow
+
+```mermaid
+flowchart LR
+    A[GPS and route inputs] --> B[Open-Meteo and OSRM]
+    B --> C[Exposure estimates]
+    C --> D[Daily and weekly analytics]
+    C --> E[Personalized advice]
+    D --> F[User dashboard]
+    E --> F
+```
+
+Exposure estimates are informational and are not direct measurements of inhaled dose or clinical risk. The original presentation describes local JSON storage for the mobile prototype; the current PWA uses Firebase synchronization as documented below.
+
+## Application structure and live demo
 
 The active PWA app is inside:
 
